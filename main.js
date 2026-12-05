@@ -23,7 +23,8 @@
         toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
         nav.classList.toggle("is-open", open);
         if (backdrop) backdrop.classList.toggle("is-open", open);
-        // Evita que el fondo scrollee con el menú abierto
+        // Evita que el fondo scrollee con el menú abierto (en html y body)
+        document.documentElement.style.overflow = open ? "hidden" : "";
         document.body.style.overflow = open ? "hidden" : "";
         if (open) {
           var first = nav.querySelector("a");
